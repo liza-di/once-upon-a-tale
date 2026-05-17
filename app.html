@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Once Upon a Time in a Fairy Tale</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: #2a1a4a;
+      color: #fff;
+      text-align: center;
+    }
+    h1 {
+      font-size: 24px;
+      padding: 18px 16px 4px;
+      margin: 0;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: #d6c4ff;
+      margin-bottom: 14px;
+    }
+    .turn-banner {
+      background: #ffcf4a;
+      color: #2a1a4a;
+      font-size: 22px;
+      font-weight: bold;
+      padding: 12px;
+      margin: 0 0 8px;
+    }
+    .scores {
+      font-size: 16px;
+      color: #ffe6f1;
+      margin: 8px 16px;
+    }
+    .score-tag {
+      display: inline-block;
+      background: #4a3578;
+      border-radius: 10px;
+      padding: 5px 10px;
+      margin: 3px;
+    }
+    .story {
+      background: #fff7e0;
+      color: #2a1a4a;
+      text-align: left;
+      border-radius: 16px;
+      margin: 12px 20px;
+      padding: 16px;
+      min-height: 30px;
+      font-size: 20px;
+      line-height: 1.7;
+    }
+    .story-empty {
+      color: #9a8fb5;
+      font-style: italic;
+    }
+    .star-btn {
+      font-family: Georgia, serif;
+      font-size: 13px;
+      background: #ff5fa2;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 2px 7px;
+      margin: 0 2px;
+      box-shadow: 0 2px 0 #c23c79;
+      vertical-align: middle;
+    }
+    .card {
+      position: relative;
+      background: #2a2730;
+      border-radius: 16px;
+      margin: 16px 22px;
+      padding: 8px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.55);
+    }
+    .card.picked {
+      box-shadow: 0 6px 12px rgba(0,0,0,0.55), 0 0 0 4px #ff5fa2, 0 0 22px #ff9ec8;
+    }
+    .card-banner {
+      background: linear-gradient(180deg, #9b8fd4, #6f63a8);
+      color: #fff;
+      font-size: 19px;
+      font-weight: bold;
+      text-align: center;
+      text-transform: capitalize;
+      padding: 8px 6px;
+      border-radius: 8px;
+      border: 2px solid #4a4072;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+    .card-art {
+      position: relative;
+      background: linear-gradient(165deg, #b39ddb 0%, #f7a8c8 55%, #ffd6a5 100%);
+      border-radius: 8px;
+      border: 2px solid #16141c;
+      margin: 6px 0;
+      padding: 24px 0;
+    }
+    .card-emoji {
+      font-size: 62px;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.4));
+    }
+    .card-cost {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(160deg, #c4e9f7, #7ec1de);
+      border: 2px solid #2a2730;
+      transform: rotate(45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-cost span {
+      transform: rotate(-45deg);
+      font-size: 19px;
+      font-weight: bold;
+      color: #16384a;
+    }
+    .card-parchment {
+      background: linear-gradient(170deg, #efe1bc, #e1cd9a);
+      border-radius: 8px;
+      border: 2px solid #16141c;
+      padding: 10px 12px;
+    }
+    .card-kind {
+      font-size: 11px;
+      color: #8a6f3a;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+    .card-desc {
+      font-size: 15px;
+      font-style: italic;
+      color: #3a2e1a;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+    textarea {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      width: calc(100% - 56px);
+      box-sizing: border-box;
+      margin: 14px 20px 0;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      resize: none;
+    }
+    input {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      width: calc(100% - 56px);
+      box-sizing: border-box;
+      margin: 14px 20px 0;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+    }
+    button {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      background: #ffcf4a;
+      color: #2a1a4a;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 28px;
+      margin: 14px 8px;
+      box-shadow: 0 4px 0 #c79a1f;
+    }
+    .hint {
+      color: #d6c4ff;
+      font-size: 16px;
+      margin: 10px 20px;
+    }
+    .end-btn {
+      background: #ff5f5f;
+      color: #fff;
+      box-shadow: 0 4px 0 #b83434;
+    }
+    .end-story {
+      background: #fff7e0;
+      color: #2a1a4a;
+      text-align: left;
+      font-size: 21px;
+      line-height: 1.6;
+      border-radius: 16px;
+      margin: 14px 20px;
+      padding: 20px;
+    }
+    .winner {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffcf4a;
+      margin: 16px 20px;
+    }
+    .name-tag {
+      background: #4a3578;
+      display: inline-block;
+      font-size: 18px;
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin: 5px;
+    }
+    .mini-btn {
+      font-family: Georgia, serif;
+      font-size: 14px;
+      background: #ff5f5f;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 3px 8px;
+      margin: 0 0 0 6px;
+      box-shadow: none;
+    }
+    .star-btn.minus {
+      background: #9a8fb5;
+      box-shadow: 0 3px 0 #6f6488;
+      margin-left: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- START SCREEN -->
+  <div id="startScreen">
+    <h1>📖 Once Upon a Time</h1>
+    <div class="subtitle">in a Fairy Tale</div>
+    <p class="hint">Who is playing? Type a name and add it.</p>
+    <input id="nameBox" placeholder="Type a name...">
+    <div>
+      <button onclick="addPlayer()">➕ Add Player</button>
+    </div>
+    <div id="playerList"></div>
+    <div>
+      <button onclick="startGame()">▶️ Start Game</button>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="gameScreen" style="display:none;">
+    <div class="turn-banner" id="turnBanner"></div>
+    <div class="scores" id="scores"></div>
+
+    <div class="story story-empty" id="story">Your story starts here...</div>
+
+    <div class="card" id="card0" onclick="pickCard(0)">
+      <div class="card-banner" id="cardWord0"></div>
+      <div class="card-art">
+        <div class="card-cost"><span id="cardPoints0"></span></div>
+        <span class="card-emoji" id="cardEmoji0"></span>
+      </div>
+      <div class="card-parchment">
+        <div class="card-kind">Character</div>
+        <div class="card-desc" id="cardDesc0"></div>
+      </div>
+    </div>
+
+    <div class="card" id="card1" onclick="pickCard(1)">
+      <div class="card-banner" id="cardWord1"></div>
+      <div class="card-art">
+        <div class="card-cost"><span id="cardPoints1"></span></div>
+        <span class="card-emoji" id="cardEmoji1"></span>
+      </div>
+      <div class="card-parchment">
+        <div class="card-kind">Place</div>
+        <div class="card-desc" id="cardDesc1"></div>
+      </div>
+    </div>
+
+    <div class="card" id="card2" onclick="pickCard(2)">
+      <div class="card-banner" id="cardWord2"></div>
+      <div class="card-art">
+        <div class="card-cost"><span id="cardPoints2"></span></div>
+        <span class="card-emoji" id="cardEmoji2"></span>
+      </div>
+      <div class="card-parchment">
+        <div class="card-kind">Object</div>
+        <div class="card-desc" id="cardDesc2"></div>
+      </div>
+    </div>
+
+    <textarea id="sentenceBox" rows="2" placeholder="Type your sentence here..."></textarea>
+    <div class="hint" id="hint"></div>
+
+    <div>
+      <button onclick="addSentence()">✅ Done</button>
+      <button class="end-btn" onclick="endGame()">🛑 THE END</button>
+    </div>
+  </div>
+
+  <!-- END SCREEN -->
+  <div id="endScreen" style="display:none;">
+    <h1>📖 The End</h1>
+    <div class="subtitle">Here is your fairy tale!</div>
+    <div class="end-story" id="endStory"></div>
+    <div class="winner" id="winner"></div>
+    <div class="scores" id="endScores"></div>
+    <div>
+      <button onclick="playAgain()">🔄 Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    // lists of cards — each card has an emoji, words, and points
+    // silly cards are worth more points!
+    const characters = [
+      { emoji: "🧚", word: "a tiny fairy", points: 2, desc: "She glows when she giggles." },
+      { emoji: "🐉", word: "a sleepy dragon", points: 3, desc: "He snores little puffs of smoke." },
+      { emoji: "👑", word: "a brave queen", points: 2, desc: "She fears nothing but spiders." },
+      { emoji: "🐸", word: "a talking frog", points: 3, desc: "He never stops chatting." },
+      { emoji: "🧙", word: "a silly wizard", points: 3, desc: "His spells often go wrong." },
+      { emoji: "🦄", word: "a shy unicorn", points: 3, desc: "She hides behind rainbows." },
+      { emoji: "🐺", word: "a hungry wolf", points: 1, desc: "His tummy rumbles all day." },
+      { emoji: "👻", word: "a friendly ghost", points: 3, desc: "He says boo, then sorry." },
+      { emoji: "🧜", word: "a singing mermaid", points: 3, desc: "Her songs make waves dance." },
+      { emoji: "🧛", word: "a polite vampire", points: 3, desc: "He always says please." },
+      { emoji: "🧞", word: "a sleepy genie", points: 3, desc: "He grants wishes while yawning." },
+      { emoji: "🧟", word: "a clumsy zombie", points: 4, desc: "He trips over his own feet." },
+      { emoji: "🦊", word: "a clever fox", points: 1, desc: "She has a trick for everything." },
+      { emoji: "🐻", word: "a grumpy bear", points: 1, desc: "He hates being woken up." },
+      { emoji: "🦉", word: "a wise owl", points: 1, desc: "She knows every secret." },
+      { emoji: "🐱", word: "a curious cat", points: 1, desc: "She must check every box." },
+      { emoji: "🐶", word: "a loyal puppy", points: 1, desc: "He follows you everywhere." },
+      { emoji: "🐰", word: "a fast rabbit", points: 1, desc: "She hops faster than wind." },
+      { emoji: "🐭", word: "a brave mouse", points: 1, desc: "He fears no cat at all." },
+      { emoji: "🐲", word: "a fire dragon", points: 3, desc: "He sneezes tiny flames." },
+      { emoji: "🦁", word: "a proud lion", points: 1, desc: "He loves his fluffy mane." },
+      { emoji: "🐯", word: "a striped tiger", points: 1, desc: "She pounces from the grass." },
+      { emoji: "🐘", word: "a giant elephant", points: 2, desc: "He remembers everything." },
+      { emoji: "🦒", word: "a tall giraffe", points: 2, desc: "She can see over the trees." },
+      { emoji: "🦓", word: "a stripy zebra", points: 2, desc: "No two stripes are alike." },
+      { emoji: "🐧", word: "a dancing penguin", points: 3, desc: "He slides on his belly." },
+      { emoji: "🦜", word: "a noisy parrot", points: 2, desc: "She copies everything you say." },
+      { emoji: "🦅", word: "a soaring eagle", points: 1, desc: "He rules the high sky." },
+      { emoji: "🦢", word: "a graceful swan", points: 2, desc: "She glides like a dream." },
+      { emoji: "🐢", word: "a slow turtle", points: 1, desc: "He is never in a hurry." },
+      { emoji: "🐌", word: "a tiny snail", points: 3, desc: "He carries his house along." },
+      { emoji: "🐝", word: "a busy bee", points: 1, desc: "She buzzes flower to flower." },
+      { emoji: "🦋", word: "a pretty butterfly", points: 2, desc: "She paints the air with color." },
+      { emoji: "🕷️", word: "a shy spider", points: 3, desc: "He spins silky surprises." },
+      { emoji: "🐙", word: "a clever octopus", points: 3, desc: "She hides in plain sight." },
+      { emoji: "🦀", word: "a snappy crab", points: 2, desc: "He walks only sideways." },
+      { emoji: "🐳", word: "a gentle whale", points: 2, desc: "She sings to the deep sea." },
+      { emoji: "🦖", word: "a roaring dino", points: 3, desc: "His roar shakes the ground." },
+      { emoji: "🐲", word: "a baby dragon", points: 2, desc: "She is learning to breathe fire." },
+      { emoji: "🤴", word: "a kind prince", points: 2, desc: "He shares his crown jelly." },
+      { emoji: "👸", word: "a bold princess", points: 2, desc: "She rescues herself, thank you." },
+      { emoji: "🧝", word: "an elegant elf", points: 2, desc: "She hears the trees whisper." },
+      { emoji: "🧌", word: "a grumpy troll", points: 3, desc: "He guards a wobbly bridge." },
+      { emoji: "🦹", word: "a sneaky villain", points: 2, desc: "He laughs an evil giggle." },
+      { emoji: "🦸", word: "a tired hero", points: 2, desc: "He saved the day, twice." },
+      { emoji: "🧚‍♂️", word: "a boy fairy", points: 2, desc: "He sprinkles sparkly dust." },
+      { emoji: "👨‍🌾", word: "a happy farmer", points: 1, desc: "He grows giant pumpkins." },
+      { emoji: "👩‍🍳", word: "a funny chef", points: 3, desc: "Her soup tells jokes." },
+      { emoji: "🧑‍🚀", word: "a lost astronaut", points: 4, desc: "He took a wrong turn at Mars." },
+      { emoji: "🤡", word: "a giggly clown", points: 4, desc: "He honks when he is happy." },
+      { emoji: "🥷", word: "a quiet ninja", points: 2, desc: "You never hear her coming." },
+      { emoji: "🧑‍🎤", word: "a pop star", points: 2, desc: "Her songs stick in your head." },
+      { emoji: "👮", word: "a sleepy guard", points: 1, desc: "He guards with one eye open." },
+      { emoji: "🧑‍⚖️", word: "a fair judge", points: 2, desc: "She always picks what is right." },
+      { emoji: "🧑‍🔬", word: "a mad scientist", points: 4, desc: "His lab goes boom a lot." },
+      { emoji: "🧑‍🎨", word: "a dreamy painter", points: 2, desc: "He paints what he dreams." },
+      { emoji: "🧑‍🏫", word: "a strict teacher", points: 1, desc: "She loves a tidy desk." },
+      { emoji: "👶", word: "a giggling baby", points: 3, desc: "She laughs at everything." },
+      { emoji: "👵", word: "a wise grandma", points: 1, desc: "She knows the best stories." },
+      { emoji: "👴", word: "a forgetful grandpa", points: 3, desc: "He lost his glasses again." },
+      { emoji: "🧙‍♀️", word: "a clever witch", points: 3, desc: "Her cat does the spells." },
+      { emoji: "🦇", word: "a sleepy bat", points: 1, desc: "He naps upside down." },
+      { emoji: "🐗", word: "a wild boar", points: 1, desc: "He loves a muddy roll." },
+      { emoji: "🦔", word: "a spiky hedgehog", points: 2, desc: "She rolls into a ball." },
+      { emoji: "🦝", word: "a sneaky raccoon", points: 3, desc: "He raids the snack box." },
+      { emoji: "🐨", word: "a sleepy koala", points: 1, desc: "She hugs trees all day." },
+      { emoji: "🐼", word: "a hungry panda", points: 1, desc: "He munches bamboo nonstop." },
+      { emoji: "🦥", word: "a very slow sloth", points: 3, desc: "He waves back tomorrow." },
+      { emoji: "🐒", word: "a cheeky monkey", points: 3, desc: "She steals hats for fun." },
+      { emoji: "🦛", word: "a yawning hippo", points: 3, desc: "His yawn is enormous." },
+      { emoji: "🐊", word: "a toothy crocodile", points: 2, desc: "He smiles a scary smile." },
+      { emoji: "🦎", word: "a sneaky lizard", points: 2, desc: "She blends with the wall." },
+      { emoji: "🐍", word: "a wiggly snake", points: 1, desc: "He hugs a little too tight." },
+      { emoji: "🐴", word: "a galloping horse", points: 1, desc: "She loves the open field." },
+      { emoji: "🦌", word: "a gentle deer", points: 1, desc: "He tiptoes through the wood." },
+      { emoji: "🐑", word: "a fluffy sheep", points: 1, desc: "She is one big cloud." },
+      { emoji: "🐐", word: "a grumpy goat", points: 2, desc: "He head-butts everything." },
+      { emoji: "🐮", word: "a spotted cow", points: 1, desc: "She moos a happy tune." },
+      { emoji: "🐷", word: "a muddy pig", points: 3, desc: "He found the best puddle." },
+      { emoji: "🐔", word: "a proud rooster", points: 1, desc: "He wakes the whole town." },
+      { emoji: "🦃", word: "a puffy turkey", points: 3, desc: "She struts like a star." },
+      { emoji: "🦚", word: "a fancy peacock", points: 2, desc: "He shows off his tail." },
+      { emoji: "🦩", word: "a pink flamingo", points: 2, desc: "She stands on one leg." },
+      { emoji: "🐚", word: "a shy hermit crab", points: 3, desc: "He hides in a shell home." },
+      { emoji: "⭐", word: "a falling star", points: 3, desc: "Catch it and make a wish." },
+      { emoji: "🌟", word: "a wishing star", points: 3, desc: "It twinkles just for you." },
+      { emoji: "☃️", word: "a melting snowman", points: 4, desc: "He needs a cold hug." },
+      { emoji: "🤖", word: "a beeping robot", points: 3, desc: "He beeps when he is glad." },
+      { emoji: "👽", word: "a curious alien", points: 4, desc: "She came to taste cookies." },
+      { emoji: "🧸", word: "a soft teddy bear", points: 2, desc: "He gives the best hugs." },
+      { emoji: "🪅", word: "a party piñata", points: 4, desc: "She is full of surprises." },
+      { emoji: "💀", word: "a walking skeleton", points: 4, desc: "His bones rattle a song." },
+      { emoji: "🐾", word: "a mystery creature", points: 3, desc: "Nobody knows what it is." },
+      { emoji: "🧑‍🚒", word: "a brave firefighter", points: 1, desc: "She is never afraid." },
+      { emoji: "🧑‍✈️", word: "a calm pilot", points: 1, desc: "He flies through any storm." },
+      { emoji: "🧜‍♂️", word: "a merman", points: 3, desc: "He braids seaweed in his hair." },
+      { emoji: "🦄", word: "a rainbow unicorn", points: 4, desc: "She leaves a trail of color." },
+      { emoji: "🐉", word: "a two-headed dragon", points: 5, desc: "The heads argue all day." },
+      { emoji: "🧞‍♀️", word: "a wish-granting genie", points: 4, desc: "Three wishes, no take-backs." },
+      { emoji: "🪄", word: "a magic helper", points: 3, desc: "She fixes things with a wave." }
+    ];
+
+    const places = [
+      { emoji: "🏰", word: "a tall castle", points: 2, desc: "Its towers touch the clouds." },
+      { emoji: "🌲", word: "a dark forest", points: 1, desc: "The trees whisper secrets." },
+      { emoji: "🏔️", word: "a snowy mountain", points: 1, desc: "Its peak is always cold." },
+      { emoji: "🛁", word: "a giant bathtub", points: 4, desc: "Big enough to swim in." },
+      { emoji: "🌊", word: "an underwater city", points: 4, desc: "Fish swim down the streets." },
+      { emoji: "🍄", word: "a mushroom house", points: 3, desc: "The roof is a red cap." },
+      { emoji: "🌙", word: "the moon", points: 3, desc: "It is made of soft light." },
+      { emoji: "🕸️", word: "a spooky cave", points: 2, desc: "Something glows deep inside." },
+      { emoji: "🏖️", word: "a sunny beach", points: 1, desc: "The sand is warm and gold." },
+      { emoji: "🏝️", word: "a tiny island", points: 2, desc: "Just one palm tree here." },
+      { emoji: "🌋", word: "a bubbling volcano", points: 3, desc: "It gurgles like soup." },
+      { emoji: "🏜️", word: "a hot desert", points: 1, desc: "The sand goes on forever." },
+      { emoji: "🌵", word: "a cactus field", points: 2, desc: "Watch where you sit." },
+      { emoji: "🌳", word: "a giant tree house", points: 3, desc: "Ladders go up and up." },
+      { emoji: "🏞️", word: "a quiet river", points: 1, desc: "It hums a gentle song." },
+      { emoji: "🌅", word: "a hill at sunrise", points: 2, desc: "The sky turns pink and gold." },
+      { emoji: "🌌", word: "the starry sky", points: 2, desc: "A million tiny lights." },
+      { emoji: "☁️", word: "a fluffy cloud", points: 3, desc: "Soft and bouncy to walk on." },
+      { emoji: "🌈", word: "the end of a rainbow", points: 3, desc: "Gold might be hiding here." },
+      { emoji: "❄️", word: "a frozen lake", points: 2, desc: "Smooth as glass to slide on." },
+      { emoji: "🏕️", word: "a cozy campsite", points: 1, desc: "A warm fire crackles here." },
+      { emoji: "🛖", word: "a little hut", points: 1, desc: "Small, but very snug." },
+      { emoji: "🏚️", word: "an old empty house", points: 2, desc: "The door creaks alone." },
+      { emoji: "🏯", word: "a hidden palace", points: 3, desc: "Few have ever found it." },
+      { emoji: "⛩️", word: "a magic gate", points: 3, desc: "Step through to elsewhere." },
+      { emoji: "🗼", word: "a watchtower", points: 2, desc: "You can see for miles." },
+      { emoji: "🎡", word: "a giant fair wheel", points: 3, desc: "It spins slow and high." },
+      { emoji: "🎢", word: "a roller coaster", points: 3, desc: "Loops that make you scream." },
+      { emoji: "🎠", word: "a spinning carousel", points: 2, desc: "Painted horses go round." },
+      { emoji: "🎪", word: "a circus tent", points: 3, desc: "Magic happens inside." },
+      { emoji: "🏟️", word: "a huge stadium", points: 2, desc: "The cheering never stops." },
+      { emoji: "🏛️", word: "an ancient temple", points: 2, desc: "Older than anyone knows." },
+      { emoji: "⛲", word: "a wishing fountain", points: 3, desc: "Toss a coin and dream." },
+      { emoji: "🌉", word: "a long bridge", points: 1, desc: "It crosses a roaring river." },
+      { emoji: "🚂", word: "a moving train", points: 2, desc: "Chugging who knows where." },
+      { emoji: "🚀", word: "a rocket ship", points: 3, desc: "Counting down to blast off." },
+      { emoji: "🛸", word: "a flying saucer", points: 4, desc: "It hums and glows green." },
+      { emoji: "🏠", word: "a cozy cottage", points: 1, desc: "Smoke curls from the chimney." },
+      { emoji: "🏰", word: "a candy castle", points: 4, desc: "The walls taste like sugar." },
+      { emoji: "🍭", word: "a candy land", points: 4, desc: "Lollipops grow like trees." },
+      { emoji: "🧁", word: "a cupcake town", points: 4, desc: "Houses with frosting roofs." },
+      { emoji: "🍫", word: "a chocolate river", points: 5, desc: "It flows warm and sweet." },
+      { emoji: "🌽", word: "a corn maze", points: 2, desc: "Easy to get lost in." },
+      { emoji: "🎃", word: "a pumpkin patch", points: 2, desc: "Find the biggest one." },
+      { emoji: "🍎", word: "an apple orchard", points: 1, desc: "Red apples everywhere." },
+      { emoji: "🌻", word: "a sunflower field", points: 1, desc: "They all face the sun." },
+      { emoji: "🌷", word: "a tulip garden", points: 1, desc: "Every color you can name." },
+      { emoji: "🪴", word: "a tiny plant pot", points: 3, desc: "A whole world in here." },
+      { emoji: "🪵", word: "a hollow log", points: 2, desc: "Cozy for tiny creatures." },
+      { emoji: "🪨", word: "under a big rock", points: 2, desc: "Cool and dark and quiet." },
+      { emoji: "🦴", word: "a dinosaur cave", points: 3, desc: "Old bones rest here." },
+      { emoji: "🛒", word: "a busy market", points: 1, desc: "Everything is for sale." },
+      { emoji: "🏪", word: "a corner shop", points: 1, desc: "It has just what you need." },
+      { emoji: "🏫", word: "a sleepy school", points: 1, desc: "Empty on the weekend." },
+      { emoji: "🏥", word: "a busy hospital", points: 1, desc: "Helpers rush all around." },
+      { emoji: "🏦", word: "a gold bank", points: 2, desc: "Coins are stacked high." },
+      { emoji: "🏨", word: "a fancy hotel", points: 2, desc: "Soft beds on every floor." },
+      { emoji: "⛪", word: "an old chapel", points: 1, desc: "A tiny bell rings here." },
+      { emoji: "🕌", word: "a domed tower", points: 2, desc: "It shines in the sun." },
+      { emoji: "🛕", word: "a stone shrine", points: 2, desc: "People leave small gifts." },
+      { emoji: "🏭", word: "a noisy factory", points: 1, desc: "Machines clank all day." },
+      { emoji: "🏗️", word: "a building site", points: 1, desc: "A tower is growing tall." },
+      { emoji: "🚧", word: "a blocked road", points: 3, desc: "You must find another way." },
+      { emoji: "🛤️", word: "railway tracks", points: 2, desc: "They stretch out of sight." },
+      { emoji: "🛣️", word: "a long highway", points: 1, desc: "It curves into the hills." },
+      { emoji: "⚓", word: "a busy harbor", points: 1, desc: "Boats bob in the water." },
+      { emoji: "🚢", word: "a big ship", points: 2, desc: "It sails the wide sea." },
+      { emoji: "⛵", word: "a small sailboat", points: 1, desc: "The wind pushes it along." },
+      { emoji: "🏊", word: "a swimming pool", points: 1, desc: "Cool and blue and splashy." },
+      { emoji: "🏞️", word: "a magic meadow", points: 3, desc: "Flowers sing in the breeze." },
+      { emoji: "🌴", word: "a palm island", points: 2, desc: "Coconuts fall with a thud." },
+      { emoji: "🦚", word: "a peacock garden", points: 3, desc: "Feathers shine everywhere." },
+      { emoji: "🐚", word: "a seashell grotto", points: 3, desc: "It echoes like the sea." },
+      { emoji: "🪸", word: "a coral reef", points: 2, desc: "A rainbow under the waves." },
+      { emoji: "🧊", word: "an ice palace", points: 3, desc: "Everything sparkles cold." },
+      { emoji: "🔥", word: "a dragon's lair", points: 3, desc: "Warm, and a little scary." },
+      { emoji: "🕳️", word: "a deep dark hole", points: 3, desc: "Who knows how far it goes." },
+      { emoji: "🚪", word: "a door to nowhere", points: 4, desc: "It opens onto thin air." },
+      { emoji: "🪜", word: "the top of a ladder", points: 3, desc: "Do not look down!" },
+      { emoji: "🎈", word: "a floating balloon land", points: 4, desc: "The whole place drifts." },
+      { emoji: "🛝", word: "a giant playground", points: 2, desc: "Slides taller than houses." },
+      { emoji: "🏰", word: "a sky castle", points: 3, desc: "It floats among the clouds." },
+      { emoji: "☁️", word: "a cloud kingdom", points: 5, desc: "Soft and fluffy everywhere." },
+      { emoji: "🌪️", word: "inside a tornado", points: 4, desc: "Round and round you go." },
+      { emoji: "🌫️", word: "a foggy swamp", points: 2, desc: "You can barely see ahead." },
+      { emoji: "🏔️", word: "a dragon mountain", points: 3, desc: "Smoke puffs from the top." },
+      { emoji: "🗻", word: "a magic peak", points: 3, desc: "Wishes come true up here." },
+      { emoji: "🏕️", word: "a fairy camp", points: 3, desc: "Tiny tents glow at night." },
+      { emoji: "🛏️", word: "under the bed", points: 3, desc: "Lost socks live here." },
+      { emoji: "🚽", word: "a haunted bathroom", points: 4, desc: "The tap drips all alone." },
+      { emoji: "🧹", word: "a witch's kitchen", points: 3, desc: "Strange soup bubbles away." },
+      { emoji: "📚", word: "inside a giant book", points: 4, desc: "You walk through the story." },
+      { emoji: "🪞", word: "behind the mirror", points: 4, desc: "A backwards world waits." },
+      { emoji: "🎂", word: "a cake castle", points: 4, desc: "Climb the frosting stairs." },
+      { emoji: "🧀", word: "a cheese cave", points: 4, desc: "It smells very strong." },
+      { emoji: "🍦", word: "an ice cream hill", points: 4, desc: "Slide down the cold scoop." },
+      { emoji: "🫧", word: "a bubble world", points: 4, desc: "Everything floats and pops." },
+      { emoji: "🌀", word: "a swirly portal", points: 3, desc: "It pulls you somewhere new." },
+      { emoji: "🏰", word: "a glass tower", points: 3, desc: "You can see right through it." },
+      { emoji: "🪐", word: "a faraway planet", points: 3, desc: "Nobody has been here before." }
+    ];
+
+    const objects = [
+      { emoji: "🗝️", word: "a golden key", points: 2, desc: "It opens a secret door." },
+      { emoji: "🪄", word: "a magic wand", points: 3, desc: "One wave and poof!" },
+      { emoji: "👢", word: "a flying boot", points: 4, desc: "It zooms when you wear it." },
+      { emoji: "🧀", word: "a giant cheese", points: 4, desc: "Too big for one mouse." },
+      { emoji: "💎", word: "a glowing gem", points: 2, desc: "It shines in the dark." },
+      { emoji: "📿", word: "a wishing necklace", points: 3, desc: "Wear it and make a wish." },
+      { emoji: "🫧", word: "a never-pop bubble", points: 4, desc: "It floats forever." },
+      { emoji: "🥄", word: "a singing spoon", points: 4, desc: "It hums while you stir." },
+      { emoji: "👑", word: "a sparkly crown", points: 2, desc: "Only the bravest may wear it." },
+      { emoji: "🛡️", word: "a strong shield", points: 1, desc: "Nothing gets past it." },
+      { emoji: "⚔️", word: "a sharp sword", points: 1, desc: "Light enough for a child." },
+      { emoji: "🏹", word: "a magic bow", points: 2, desc: "Its arrows never miss." },
+      { emoji: "🔮", word: "a crystal ball", points: 3, desc: "It shows what comes next." },
+      { emoji: "🪞", word: "a talking mirror", points: 4, desc: "It tells you the truth." },
+      { emoji: "🧹", word: "a flying broom", points: 3, desc: "Hop on and hold tight." },
+      { emoji: "🕯️", word: "a never-out candle", points: 3, desc: "Its flame never dies." },
+      { emoji: "📜", word: "an old map", points: 1, desc: "An X marks the spot." },
+      { emoji: "📖", word: "a spell book", points: 3, desc: "Read it very carefully." },
+      { emoji: "⏳", word: "a sand timer", points: 2, desc: "When it ends, magic starts." },
+      { emoji: "🔔", word: "a tiny bell", points: 1, desc: "It rings to call for help." },
+      { emoji: "🎺", word: "a loud trumpet", points: 3, desc: "It wakes a sleeping giant." },
+      { emoji: "🥁", word: "a magic drum", points: 3, desc: "Its beat makes you dance." },
+      { emoji: "🎸", word: "a rock guitar", points: 2, desc: "It plays itself sometimes." },
+      { emoji: "🪈", word: "a charming flute", points: 3, desc: "Animals follow its song." },
+      { emoji: "🎻", word: "a singing violin", points: 3, desc: "It plays the sweetest tune." },
+      { emoji: "🧶", word: "a ball of yarn", points: 2, desc: "It rolls away on its own." },
+      { emoji: "🧵", word: "a magic thread", points: 3, desc: "It sews things by itself." },
+      { emoji: "🪡", word: "a tiny needle", points: 2, desc: "Small but very useful." },
+      { emoji: "🧦", word: "a lost sock", points: 3, desc: "Its pair is far away." },
+      { emoji: "🎩", word: "a top hat", points: 1, desc: "Pull a rabbit from it." },
+      { emoji: "👒", word: "a sun hat", points: 1, desc: "It keeps the sun away." },
+      { emoji: "🧤", word: "warm mittens", points: 1, desc: "Snug on the coldest day." },
+      { emoji: "🧣", word: "a long scarf", points: 1, desc: "It wraps around twice." },
+      { emoji: "👓", word: "funny glasses", points: 3, desc: "They make everything wobbly." },
+      { emoji: "🕶️", word: "cool sunglasses", points: 2, desc: "You look very cool." },
+      { emoji: "💍", word: "a magic ring", points: 3, desc: "It glows when danger is near." },
+      { emoji: "⌚", word: "a ticking watch", points: 2, desc: "It can slow down time." },
+      { emoji: "🔦", word: "a bright torch", points: 1, desc: "It lights the darkest cave." },
+      { emoji: "🪔", word: "a genie's lamp", points: 5, desc: "Rub it and a wish appears." },
+      { emoji: "🧭", word: "a spinning compass", points: 2, desc: "It points to adventure." },
+      { emoji: "🗺️", word: "a treasure map", points: 3, desc: "Follow it to the gold." },
+      { emoji: "🎁", word: "a wrapped gift", points: 2, desc: "Nobody knows what is inside." },
+      { emoji: "🎀", word: "a shiny ribbon", points: 1, desc: "It ties the perfect bow." },
+      { emoji: "🎈", word: "a red balloon", points: 2, desc: "It tugs to fly away." },
+      { emoji: "🪁", word: "a flying kite", points: 2, desc: "It dances on the wind." },
+      { emoji: "🪀", word: "a spinning yo-yo", points: 3, desc: "Up and down it goes." },
+      { emoji: "🧸", word: "a teddy bear", points: 1, desc: "He guards you while you sleep." },
+      { emoji: "🪆", word: "nesting dolls", points: 3, desc: "A doll inside a doll." },
+      { emoji: "🎲", word: "a lucky dice", points: 2, desc: "It always rolls a six." },
+      { emoji: "🃏", word: "a joker card", points: 2, desc: "It plays a little trick." },
+      { emoji: "🧩", word: "a puzzle piece", points: 2, desc: "The last one is missing." },
+      { emoji: "♟️", word: "a chess piece", points: 1, desc: "It moves when you blink." },
+      { emoji: "🏆", word: "a golden trophy", points: 2, desc: "It shines for the winner." },
+      { emoji: "🥇", word: "a first place medal", points: 1, desc: "Wear it with pride." },
+      { emoji: "🔑", word: "a rusty old key", points: 1, desc: "It opens a forgotten chest." },
+      { emoji: "🪓", word: "a wood axe", points: 1, desc: "Good for chopping firewood." },
+      { emoji: "🔨", word: "a builder's hammer", points: 1, desc: "Bang, bang, all fixed!" },
+      { emoji: "🪚", word: "a buzzing saw", points: 2, desc: "It hums while it works." },
+      { emoji: "🔧", word: "a handy wrench", points: 1, desc: "It tightens any bolt." },
+      { emoji: "🪝", word: "a sharp hook", points: 2, desc: "It catches the big fish." },
+      { emoji: "🧲", word: "a strong magnet", points: 3, desc: "Metal jumps right to it." },
+      { emoji: "🪣", word: "a leaky bucket", points: 3, desc: "It drips a tiny trail." },
+      { emoji: "🧴", word: "a bottle of potion", points: 3, desc: "Drink it, if you dare." },
+      { emoji: "🧪", word: "a bubbling test tube", points: 3, desc: "It fizzes pink and blue." },
+      { emoji: "⚗️", word: "a magic mixture", points: 3, desc: "Stir it and watch it glow." },
+      { emoji: "🍯", word: "a pot of honey", points: 2, desc: "Sweet and sticky and gold." },
+      { emoji: "🍎", word: "a shiny apple", points: 1, desc: "Crunchy and bright red." },
+      { emoji: "🍪", word: "a giant cookie", points: 3, desc: "Big enough to share." },
+      { emoji: "🍭", word: "a swirly lollipop", points: 3, desc: "It never gets smaller." },
+      { emoji: "🧁", word: "a magic cupcake", points: 4, desc: "One bite makes you giggle." },
+      { emoji: "🎂", word: "a wish cake", points: 3, desc: "Blow the candle and wish." },
+      { emoji: "🍩", word: "a jelly donut", points: 3, desc: "It squirts when you bite." },
+      { emoji: "🍓", word: "a sweet strawberry", points: 1, desc: "Juicy and red and ripe." },
+      { emoji: "🍌", word: "a bendy banana", points: 3, desc: "It curves like a smile." },
+      { emoji: "🥕", word: "a crunchy carrot", points: 1, desc: "A rabbit's favorite snack." },
+      { emoji: "🌽", word: "an ear of corn", points: 1, desc: "Golden and warm and buttery." },
+      { emoji: "🍕", word: "a slice of pizza", points: 3, desc: "Cheesy and oh so good." },
+      { emoji: "🧊", word: "a magic ice cube", points: 3, desc: "It never melts away." },
+      { emoji: "🪺", word: "a bird's nest", points: 1, desc: "Three little eggs rest here." },
+      { emoji: "🪶", word: "a soft feather", points: 1, desc: "It tickles your nose." },
+      { emoji: "🦴", word: "an old bone", points: 1, desc: "A dog would love this." },
+      { emoji: "🐚", word: "a pretty seashell", points: 1, desc: "Hold it and hear the sea." },
+      { emoji: "🌟", word: "a fallen star", points: 3, desc: "Still warm from the sky." },
+      { emoji: "🌙", word: "a slice of moon", points: 4, desc: "It glows soft and silver." },
+      { emoji: "☂️", word: "a flying umbrella", points: 4, desc: "Hold on for a windy ride." },
+      { emoji: "🎏", word: "a paper fish", points: 3, desc: "It swims on the breeze." },
+      { emoji: "🪅", word: "a party piñata", points: 4, desc: "Whack it for treats." },
+      { emoji: "📯", word: "a hunting horn", points: 2, desc: "One blow calls everyone." },
+      { emoji: "🛎️", word: "a service bell", points: 3, desc: "Ding! Someone will come." },
+      { emoji: "🧨", word: "a popping firework", points: 3, desc: "Bang! Stars in the sky." },
+      { emoji: "🪙", word: "a gold coin", points: 2, desc: "It buys a small wish." },
+      { emoji: "💰", word: "a bag of money", points: 2, desc: "Heavy and full of coins." },
+      { emoji: "📦", word: "a mystery box", points: 3, desc: "Shake it and guess." },
+      { emoji: "🫙", word: "a jar of fireflies", points: 3, desc: "A lantern that blinks." },
+      { emoji: "🪟", word: "a magic window", points: 4, desc: "It shows a different land." },
+      { emoji: "🚲", word: "a squeaky bike", points: 2, desc: "It needs a drop of oil." },
+      { emoji: "🛹", word: "a fast skateboard", points: 2, desc: "It rolls extra fast." },
+      { emoji: "🎮", word: "a game controller", points: 3, desc: "Press start to play." },
+      { emoji: "📱", word: "a magic phone", points: 5, desc: "It calls anyone, anywhere." },
+      { emoji: "🪃", word: "a bendy boomerang", points: 3, desc: "Throw it, it comes back." }
+    ];
+
+    // the three card kinds, in card order: 0 = character, 1 = place, 2 = object
+    const kindLists = [characters, places, objects];
+
+    let players = [];          // each player: { name, cards, points }
+    let currentPlayer = 0;     // whose turn it is
+    let pickedCardIndex = -1;  // which card is picked (-1 = none)
+    let storySentences = [];   // each: { text, writer, stars }
+
+    // pick one random card from a list
+    function pickRandom(list) {
+      const spot = Math.floor(Math.random() * list.length);
+      return list[spot];
+    }
+
+    // add a player from the name box
+    function addPlayer() {
+      const name = nameBox.value.trim();
+      if (name === "") return;
+      players.push({ name: name, cards: [], points: 0 });
+      nameBox.value = "";
+      showPlayerList();
+    }
+
+    // show all the player names, each with a remove button
+    function showPlayerList() {
+      playerList.innerHTML = "";
+      for (let i = 0; i < players.length; i++) {
+        const spot = i;
+        const tag = document.createElement("div");
+        tag.className = "name-tag";
+        tag.textContent = "😊 " + players[i].name + " ";
+
+        const removeButton = document.createElement("button");
+        removeButton.className = "mini-btn";
+        removeButton.textContent = "✕";
+        removeButton.onclick = function () { removePlayer(spot); };
+
+        tag.appendChild(removeButton);
+        playerList.appendChild(tag);
+      }
+    }
+
+    // remove a player you added by mistake
+    function removePlayer(index) {
+      players.splice(index, 1);
+      showPlayerList();
+    }
+
+    // start the game
+    function startGame() {
+      if (players.length === 0) return;   // need at least one player
+      // give every player 3 cards
+      for (const player of players) {
+        player.cards = [
+          pickRandom(characters),
+          pickRandom(places),
+          pickRandom(objects)
+        ];
+      }
+      startScreen.style.display = "none";
+      gameScreen.style.display = "block";
+      currentPlayer = 0;
+      showScores();
+      showTurn();
+    }
+
+    // show whose turn it is and their cards
+    function showTurn() {
+      turnBanner.textContent = "✨ " + players[currentPlayer].name + "'s turn ✨";
+      pickedCardIndex = -1;
+      sentenceBox.value = "";
+      hint.textContent = "Tap a card, then type your sentence!";
+      showCards();
+    }
+
+    // show the current player's 3 cards
+    function showCards() {
+      const cards = players[currentPlayer].cards;
+      for (let i = 0; i < 3; i++) {
+        document.getElementById("cardEmoji" + i).textContent = cards[i].emoji;
+        document.getElementById("cardWord" + i).textContent = cards[i].word;
+        document.getElementById("cardDesc" + i).textContent = cards[i].desc;
+        document.getElementById("cardPoints" + i).textContent = cards[i].points;
+        document.getElementById("card" + i).classList.remove("picked");
+      }
+    }
+
+    // show the scoreboard
+    function showScores() {
+      scores.innerHTML = "";
+      for (const player of players) {
+        const tag = document.createElement("span");
+        tag.className = "score-tag";
+        tag.textContent = "🏆 " + player.name + ": " + player.points;
+        scores.appendChild(tag);
+      }
+    }
+
+    // pick a card to use in your sentence
+    function pickCard(index) {
+      pickedCardIndex = index;
+      for (let i = 0; i < 3; i++) {
+        document.getElementById("card" + i).classList.remove("picked");
+      }
+      document.getElementById("card" + index).classList.add("picked");
+    }
+
+    // finish your turn — add the sentence and pass the phone
+    function addSentence() {
+      const text = sentenceBox.value.trim();
+      if (text === "") {
+        hint.textContent = "Type a sentence first! ✍️";
+        return;
+      }
+      if (pickedCardIndex === -1) {
+        hint.textContent = "Tap one card to use it! 🃏";
+        return;
+      }
+
+      // the player earns points for the card they used
+      const usedCard = players[currentPlayer].cards[pickedCardIndex];
+      players[currentPlayer].points += usedCard.points;
+
+      storySentences.push({ text: text, writer: currentPlayer, stars: 0 });
+
+      // swap the used card for a new one of the same kind
+      players[currentPlayer].cards[pickedCardIndex] =
+        pickRandom(kindLists[pickedCardIndex]);
+
+      // pass the phone to the next player
+      currentPlayer = (currentPlayer + 1) % players.length;
+      showStory();
+      showScores();
+      showTurn();
+    }
+
+    // give a star to a sentence — the writer gets a point
+    function addStar(index) {
+      storySentences[index].stars += 1;
+      players[storySentences[index].writer].points += 1;
+      showStory();
+      showScores();
+    }
+
+    // take a star back if you tapped one too many
+    function removeStar(index) {
+      if (storySentences[index].stars > 0) {
+        storySentences[index].stars -= 1;
+        players[storySentences[index].writer].points -= 1;
+        showStory();
+        showScores();
+      }
+    }
+
+    // finish the whole game — show the story and the winner
+    function endGame() {
+      if (storySentences.length === 0) {
+        hint.textContent = "Add at least one sentence first! ✍️";
+        return;
+      }
+
+      // join all sentences into one story
+      let wholeStory = "";
+      for (const part of storySentences) {
+        wholeStory += part.text + " ";
+      }
+      endStory.textContent = wholeStory.trim();
+
+      // find the highest score
+      let topScore = 0;
+      for (const player of players) {
+        if (player.points > topScore) topScore = player.points;
+      }
+
+      // find everyone who has the top score
+      const winners = [];
+      for (const player of players) {
+        if (player.points === topScore) winners.push(player.name);
+      }
+
+      if (winners.length === 1) {
+        winner.textContent = "🏆 " + winners[0] + " wins with " + topScore + " points!";
+      } else {
+        winner.textContent = "🏆 It's a tie! " + winners.join(" and ") +
+          " win with " + topScore + " points!";
+      }
+
+      // show every player's score
+      endScores.innerHTML = "";
+      for (const player of players) {
+        const tag = document.createElement("span");
+        tag.className = "score-tag";
+        tag.textContent = "🏆 " + player.name + ": " + player.points;
+        endScores.appendChild(tag);
+      }
+
+      gameScreen.style.display = "none";
+      endScreen.style.display = "block";
+    }
+
+    // start a brand new game
+    function playAgain() {
+      location.reload();
+    }
+
+    // show the whole story as one flowing paragraph
+    function showStory() {
+      if (storySentences.length === 0) return;
+      story.classList.remove("story-empty");
+      story.innerHTML = "";
+      for (let i = 0; i < storySentences.length; i++) {
+        const part = storySentences[i];
+
+        const line = document.createElement("span");
+        line.textContent = part.text + " ";
+
+        const starButton = document.createElement("button");
+        starButton.className = "star-btn";
+        starButton.textContent = "⭐" + part.stars;
+        starButton.onclick = function () { addStar(i); };
+
+        const minusButton = document.createElement("button");
+        minusButton.className = "star-btn minus";
+        minusButton.textContent = "➖";
+        minusButton.onclick = function () { removeStar(i); };
+
+        story.appendChild(line);
+        story.appendChild(starButton);
+        story.appendChild(minusButton);
+        story.appendChild(document.createTextNode(" "));
+      }
+    }
+  </script>
+
+</body>
+</html>

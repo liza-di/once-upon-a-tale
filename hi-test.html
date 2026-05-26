@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Say Hi Test</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: #2a1a4a;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { font-size: 26px; }
+    button {
+      font-size: 20px;
+      padding: 14px 22px;
+      margin: 8px;
+      background: #ffcf4a;
+      color: #2a1a4a;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+    input {
+      font-size: 20px;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      width: 200px;
+      text-align: center;
+    }
+    .code-box {
+      font-size: 36px;
+      background: #fff7e0;
+      color: #2a1a4a;
+      padding: 16px;
+      border-radius: 12px;
+      margin: 16px 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    .messages {
+      background: #fff7e0;
+      color: #2a1a4a;
+      text-align: left;
+      padding: 14px;
+      border-radius: 10px;
+      margin: 14px 20px;
+      min-height: 80px;
+      font-size: 18px;
+    }
+    .msg { padding: 6px 0; border-bottom: 1px solid #ddd; }
+    .hide { display: none; }
+    .status { color: #d6c4ff; margin: 8px 0; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h1>🌐 Say Hi Test</h1>
+
+  <div id="start-screen">
+    <p>Two phones say hi! 👋</p>
+    <button onclick="makeRoom()">🏠 Make a room</button>
+    <button onclick="showJoinScreen()">🚪 Join a room</button>
+  </div>
+
+  <div id="join-screen" class="hide">
+    <p>Type the room code:</p>
+    <input id="codeInput" placeholder="like frog-42" autocomplete="off">
+    <br>
+    <button onclick="joinRoom()">Join!</button>
+  </div>
+
+  <div id="game-screen" class="hide">
+    <p>Room code:</p>
+    <div class="code-box" id="myCode">...</div>
+    <p class="status" id="status">Starting...</p>
+    <div class="messages" id="messages"></div>
+    <input id="msgInput" placeholder="Type a message" autocomplete="off">
+    <button onclick="sendMsg()">📤 Send</button>
+  </div>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script>
+    let peer;
+    let conn;
+
+    function makeRoom() {
+      const code = randomCode();
+      peer = new Peer('fairy-' + code);
+      peer.on('open', () => {
+        showGameScreen();
+        document.getElementById('myCode').textContent = code;
+        document.getElementById('status').textContent = 'Waiting for friend to join...';
+      });
+      peer.on('connection', (newConn) => {
+        conn = newConn;
+        conn.on('open', setupConnection);
+      });
+      peer.on('error', (err) => {
+        document.getElementById('status').textContent = 'Oops: ' + err.type;
+      });
+    }
+
+    function showJoinScreen() {
+      document.getElementById('start-screen').classList.add('hide');
+      document.getElementById('join-screen').classList.remove('hide');
+    }
+
+    function joinRoom() {
+      const code = document.getElementById('codeInput').value.trim();
+      if (!code) return;
+      peer = new Peer();
+      peer.on('open', () => {
+        conn = peer.connect('fairy-' + code);
+        conn.on('open', () => {
+          showGameScreen();
+          document.getElementById('myCode').textContent = code;
+          setupConnection();
+        });
+        conn.on('error', (err) => {
+          document.getElementById('status').textContent = 'Oops: ' + err;
+        });
+      });
+      peer.on('error', (err) => {
+        alert('Could not join: ' + err.type);
+      });
+    }
+
+    function setupConnection() {
+      document.getElementById('status').textContent = '✅ Connected!';
+      conn.on('data', (data) => {
+        showMessage('Friend: ' + data);
+      });
+    }
+
+    function sendMsg() {
+      if (!conn || !conn.open) return;
+      const text = document.getElementById('msgInput').value.trim();
+      if (!text) return;
+      conn.send(text);
+      showMessage('You: ' + text);
+      document.getElementById('msgInput').value = '';
+    }
+
+    function showMessage(text) {
+      const msgs = document.getElementById('messages');
+      const div = document.createElement('div');
+      div.className = 'msg';
+      div.textContent = text;
+      msgs.appendChild(div);
+    }
+
+    function showGameScreen() {
+      document.getElementById('start-screen').classList.add('hide');
+      document.getElementById('join-screen').classList.add('hide');
+      document.getElementById('game-screen').classList.remove('hide');
+    }
+
+    function randomCode() {
+      const words = ['cat', 'frog', 'star', 'moon', 'dog', 'bird', 'fish', 'bear'];
+      const word = words[Math.floor(Math.random() * words.length)];
+      const num = Math.floor(Math.random() * 90) + 10;
+      return word + '-' + num;
+    }
+  </script>
+</body>
+</html>
